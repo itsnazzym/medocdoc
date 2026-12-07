@@ -1,6 +1,6 @@
 # Medocdoc — conception de la V1
 
-Date : 2026-12-07 · Statut : en attente de validation · Validé : Flutter, Android, données mixtes, ordre V1→V2→V3, Google Play plus tard, test sur Samsung S25 (Android 17), sauvegarde Android autorisée, APK de test via Gofile
+Date : 2026-12-07 · Statut : validé le 2026-12-07 · Validé : Flutter, Android, données mixtes, ordre V1→V2→V3, Google Play plus tard, test sur Samsung S25 (Android 17), sauvegarde Android autorisée, APK de test via Gofile
 Nom de travail : « Medocdoc » (nom du dossier, peut changer).
 
 ## 1. Intention
