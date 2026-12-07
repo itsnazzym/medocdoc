@@ -1,6 +1,6 @@
 # Medocdoc — conception de la V1
 
-Date : 2026-12-07 · Statut : en attente de validation · Validé : Flutter, Android, données mixtes, ordre V1→V2→V3, Google Play plus tard, test sur Samsung, sauvegarde Android autorisée
+Date : 2026-12-07 · Statut : en attente de validation · Validé : Flutter, Android, données mixtes, ordre V1→V2→V3, Google Play plus tard, test sur Samsung S25 (Android 17), sauvegarde Android autorisée, APK de test via Gofile
 Nom de travail : « Medocdoc » (nom du dossier, peut changer).
 
 ## 1. Intention
@@ -39,8 +39,8 @@ Qualité attendue : **premium, intuitive, fiable, fluide**.
 - **Hors ligne d'abord** : tout fonctionne sans réseau, sauf la recherche d'un code-barres de complément inconnu.
 - **Confidentialité** : aucune donnée personnelle ou de santé n'est envoyée à un service tiers. Seuls les **codes-barres scannés** partent vers les bases publiques (Open Food Facts, RappelConso en V2). **Exception validée par l'utilisateur** : la sauvegarde automatique d'Android vers le Google Drive de l'utilisateur (chiffrée, sur son propre compte) est **activée**.
 - **Store visé plus tard : Google Play** (validé). Les briques Google (scanner ML Kit, Play Services) sont donc autorisées ; F-Droid n'est pas visé.
-- **Téléphone de test : Samsung** (validé). Samsung a sa propre liste d'« applis en veille » et une optimisation de batterie agressive : l'accueil (§5.3) et le test manuel (§8) doivent les couvrir.
-- **Installation en V1** (choix de conception) : build de debug par USB pendant le développement, puis APK signé publié dans les GitHub Releases. La clé de signature reste hors du dépôt public (secrets de CI).
+- **Téléphone de test : Samsung Galaxy S25, Android 17** (validé). Samsung a sa propre liste d'« applis en veille » et une optimisation de batterie agressive : l'accueil (§5.3) et le test manuel (§8) doivent les couvrir.
+- **Installation sur le téléphone** (validé) : **pas d'ADB** (le téléphone n'est plus détecté en USB). Chaque build de test est un **APK compilé sur le PC, déposé sur Gofile**, et l'URL est transmise à l'utilisateur, qui l'installe lui-même (sources inconnues autorisées). Conséquences pour le plan : prévoir un script d'envoi vers Gofile (vérifier au préalable que l'API d'envoi fonctionne et si elle exige un jeton de compte) ; l'APK de test ne contient aucune donnée personnelle ni secret ; sans ADB, pas de logs en direct, donc l'app embarque un **écran de diagnostic** (état des autorisations, prochaines notifications planifiées, dernières erreurs) consultable sur le téléphone. Tous les APK de test sont signés avec la même clé, pour pouvoir les installer par-dessus la version précédente sans perdre les données. Cette clé reste hors du dépôt public. Plus tard : APK signé dans les GitHub Releases, puis Google Play.
 - **Langue** : interface en français uniquement (choix de conception). Code, identifiants et commits en anglais.
 - **Dépôt public** : aucun secret dans le code ; sources des données citées dans l'app et le README.
 
@@ -214,4 +214,5 @@ Fiche produit : nom, source (BDPM / Open Food Facts / manuel), forme, dosage, un
 - Export/import JSON en V1, pour éviter les pertes de données.
 - Rythmes « tous les N jours » et « si besoin » dès la V1.
 - Stock des formes non comptables compté en prises, via le nombre de prises par contenant.
-- Installation V1 : debug par USB, puis APK signé dans les GitHub Releases.
+- Écran de diagnostic dans l'app (à cause de l'absence d'ADB).
+- Une seule clé de signature pour tous les APK de test (mise à jour sans perte de données).
