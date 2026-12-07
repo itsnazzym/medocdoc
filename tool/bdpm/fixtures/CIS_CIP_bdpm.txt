@@ -1,0 +1,11 @@
+60002283	4949729	plaquette(s) PVC PVDC aluminium de 30 comprimé(s)	Présentation active	Déclaration de commercialisation	16/03/2011	3400949497294	oui	100%	24,34	25,36	1,02	
+60002283	4949770	plaquette(s) PVC PVDC aluminium de 90 comprimé(s)	Présentation active	Déclaration de commercialisation	19/09/2011	3400949497706	oui	100%	68,68	71,44	2,76	
+60051234	3618255	3 plaquette(s) PVC PVDC aluminium de 10 capsule(s)	Présentation active	Déclaration de commercialisation	22/09/2003	3400936182554	oui	30%	13,58	14,60	1,02	Ce médicament peut être pris en charge ou remboursé par l'Assurance Maladie dans les cas suivants :<br><br>- Hypertrophie bénigne de la prostate, en seconde intention, après échec de certains autres traitements :<br>. traitement des symptômes modérés à sévères<br>. prévention des risques associés (rétention aiguë d'urine, chirurgie) ; JOURNAL OFFICIEL ; 22/02/13
+61876780	3019221	plaquette(s) PVC aluminium de 60 comprimé(s)	Présentation active	Déclaration de commercialisation	22/01/2021	3400930192214	oui	100 %	104,95	105,97	1,02	
+62070450	3610905	1 flacon(s) polyéthylène haute densité (PEHD) avec fermeture de sécurité enfant de 240 ml avec seringue(s) doseuse(s) polypropylène polyéthylène	Présentation active	Déclaration de commercialisation	13/12/2004	3400936109056	oui	100%	75,10	76,12	1,02	
+62401060	3013944	60 plaquette(s) aluminium de 1 comprimé(s)	Présentation active	Déclaration de commercialisation	19/11/2018	3400930139448	oui	100%	104,95	105,97	1,02	
+63368332	3232018	plaquette(s) thermoformée(s) PVC-Aluminium de 16 comprimé(s)	Présentation active	Déclaration de commercialisation	19/02/1981	3400932320189	oui	65%	1,16	2,18	1,02	
+63368332	5547335	10 plaquette(s) thermoformée(s) papier aluminium polyéthylène de 10 comprimé(s)	Présentation active	Déclaration de commercialisation	19/05/1984	3400955473350	oui					
+63797011	3008995	plaquette(s) aluminium de 60 comprimé(s)	Présentation active	Déclaration d'arrêt de commercialisation	06/10/2026	3400930089958	oui	100%	104,95	105,97	1,02	
+65196753	3307199	tube(s) polypropylène de 16  comprimé(s)	Présentation active	Déclaration d'arrêt de commercialisation	30/06/2025	3400933071998	non	65%	1,16	2,18	1,02	
+69855489	3657284	plaquette(s) PVC PVDC aluminium de 30 comprimé(s)	Présentation active	Déclaration de commercialisation	27/06/2005	3400936572843	oui	100%	174,24	175,26	1,02	

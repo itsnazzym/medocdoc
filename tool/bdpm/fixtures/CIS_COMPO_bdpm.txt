@@ -1,0 +1,13 @@
+60002283	comprimé	42215	ANASTROZOLE	1,00 mg	un comprimé	SA	1
+60051234	capsule	36065	DUTASTÉRIDE	0,5 mg	une capsule	SA	1
+61876780	comprimé	31844	ABACAVIR	300 mg	un comprimé	FT	1
+61876780	comprimé	77742	SULFATE D'ABACAVIR			SA	1
+62070450	solution	31844	ABACAVIR BASE	20 mg	1 ml de solution	FT	1
+62070450	solution	77742	ABACAVIR (SULFATE D')	23,4 mg	1 ml de solution	SA	1
+62401060	comprimé	31844	ABACAVIR	300 mg	un comprimé	SA	1
+63368332	comprimé	02202	PARACÉTAMOL	500 mg	un comprimé	SA	1
+63797011	comprimé	31844	ABACAVIR	300 mg	un comprimé	SA	1
+65196753	comprimé	02202	PARACÉTAMOL	500 mg	un comprimé	SA	1
+69855489	comprimé	17878	LAMIVUDINE	300 mg	un comprimé	SA	2
+69855489	comprimé	31844	ABACAVIR BASE	600 mg	un comprimé	FT	1
+69855489	comprimé	77742	ABACAVIR (SULFATE D')	702 mg	un comprimé	SA	1

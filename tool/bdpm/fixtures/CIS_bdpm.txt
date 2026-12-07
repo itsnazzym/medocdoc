@@ -1,0 +1,9 @@
+61876780	ABACAVIR ARROW 300 mg, comprimé pelliculé sécable	comprimé pelliculé sécable	orale	Autorisation active	Procédure décentralisée	Commercialisée	22/10/2019			 ARROW GENERIQUES	Non
+63797011	ABACAVIR SANDOZ 300 mg, comprimé pelliculé sécable	comprimé pelliculé sécable	orale	Autorisation active	Procédure décentralisée	Non commercialisée	30/12/2016	Warning disponibilité		 SANDOZ	Non
+62401060	ABACAVIR VIATRIS 300 mg, comprimé pelliculé sécable	comprimé pelliculé sécable	orale	Autorisation active	Procédure décentralisée	Commercialisée	21/02/2018			 VIATRIS SANTE	Non
+60002283	ANASTROZOLE ACCORD 1 mg, comprimé pelliculé	comprimé pelliculé	orale	Autorisation active	Procédure de reconnaissance mutuelle	Commercialisée	28/10/2010			 ACCORD HEALTHCARE FRANCE	Non
+60051234	AVODART 0,5 mg, capsule molle	capsule molle	orale	Autorisation active	Procédure de reconnaissance mutuelle	Commercialisée	27/03/2003			 GLAXOSMITHKLINE	Non
+63368332	DOLIPRANE 500 mg, comprimé	comprimé	orale	Autorisation active	Procédure nationale	Commercialisée	26/04/1996			 OPELLA HEALTHCARE FRANCE	Non
+65196753	DOLIPRANE 500 mg, comprimé effervescent	comprimé effervescent(e)	orale	Autorisation active	Procédure nationale	Non commercialisée	01/12/1986	Warning disponibilité		 OPELLA HEALTHCARE FRANCE	Non
+69855489	KIVEXA 600 mg/300 mg, comprimé pelliculé	comprimé pelliculé	orale	Autorisation active	Procédure centralisée	Commercialisée	17/12/2004		EU/1/04/298	 VIIV HEALTHCARE (PAYS-BAS)	Non
+62070450	ZIAGEN 20 mg/ml, solution buvable	solution buvable	orale	Autorisation active	Procédure centralisée	Commercialisée	08/07/1999		EU/1/99/112	 VIIV HEALTHCARE UK (ROYAUME-UNI)	Non
