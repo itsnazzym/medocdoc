@@ -32,21 +32,28 @@ android {
     signingConfigs {
         create("release") {
             if (keyPropsFile.exists()) {
-                keyAlias = keyProps["keyAlias"] as String
-                keyPassword = keyProps["keyPassword"] as String
-                storeFile = file(keyProps["storeFile"] as String)
-                storePassword = keyProps["storePassword"] as String
+                keyAlias = requireNotNull(keyProps["keyAlias"] as String?) { "key.properties lacks keyAlias" }
+                keyPassword = requireNotNull(keyProps["keyPassword"] as String?) { "key.properties lacks keyPassword" }
+                storeFile = file(requireNotNull(keyProps["storeFile"] as String?) { "key.properties lacks storeFile" })
+                storePassword = requireNotNull(keyProps["storePassword"] as String?) { "key.properties lacks storePassword" }
             }
         }
     }
 
     buildTypes {
         release {
-            // No fallback to the debug key: fail loudly when key.properties is missing.
+            // No fallback to the debug key: release tasks fail loudly without key.properties.
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+}
+
+tasks.configureEach {
+    if (name.contains("Release")) {
+        doFirst {
             if (!keyPropsFile.exists()) {
                 throw GradleException("android/key.properties is missing: release builds must be signed with the Medocdoc key.")
             }
-            signingConfig = signingConfigs.getByName("release")
         }
     }
 }
