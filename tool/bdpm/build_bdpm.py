@@ -18,6 +18,14 @@ BASE_URL = "https://base-donnees-publique.medicaments.gouv.fr/download/file/"
 SCHEMA_VERSION = 1
 MAX_IGNORED_RATIO = 0.01
 
+# Sanity floors sized for the real data (Dec 2026: 15.9k / 21k / 32k / 10.7k rows, 69% unites).
+DEFAULT_FLOORS = {
+    "specialite": 10000,
+    "presentation": 10000,
+    "composition": 10000,
+    "generique": 1000,
+    "min_unites_share": 0.4,
+}
 # file name -> expected number of tab-separated columns (observed Dec 2026).
 FILES = {
     "CIS_bdpm.txt": 12,
@@ -49,7 +57,11 @@ def decode_bdpm(raw: bytes) -> str:
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError:
-        return raw.decode("latin-1")
+        # The legacy files are cp1252 (0x92 = right quote), a superset of Latin-1 for text.
+        try:
+            return raw.decode("cp1252")
+        except UnicodeDecodeError:
+            return raw.decode("latin-1")
 
 
 _UNIT = (
@@ -120,7 +132,23 @@ def _source_date(last_modified):
     return datetime.date.today().isoformat()
 
 
-def build(out_dir: str, source_dir: "str | None" = None) -> dict:
+def _check_floors(con, floors):
+    """Fail on a silently degraded snapshot (truncated download, reordered columns)."""
+    problems = []
+    for table in ("specialite", "presentation", "composition", "generique"):
+        n = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        if n < floors[table]:
+            problems.append(f"{table}: {n} rows < {floors[table]}")
+    if con.execute("SELECT COUNT(*) FROM specialite WHERE commercialisee = 1").fetchone()[0] < 1:
+        problems.append("no specialite with commercialisee=1")
+    total, with_units = con.execute("SELECT COUNT(*), COUNT(unites) FROM presentation").fetchone()
+    if total and with_units / total < floors["min_unites_share"]:
+        problems.append(f"unites non-null share {with_units / total:.2f} < {floors['min_unites_share']}")
+    if problems:
+        raise FormatError("degraded snapshot: " + "; ".join(problems))
+
+
+def build(out_dir: str, source_dir: "str | None" = None, floors: "dict | None" = None) -> dict:
     con = sqlite3.connect(":memory:")
     try:
         con.execute("CREATE VIRTUAL TABLE _probe USING fts5(a)")
@@ -172,6 +200,12 @@ def build(out_dir: str, source_dir: "str | None" = None) -> dict:
         ],
     )
     con.commit()
+    try:
+        _check_floors(con, {**DEFAULT_FLOORS, **(floors or {})})
+    except FormatError:
+        con.close()
+        os.remove(db_path)
+        raise
     con.execute("VACUUM")
     con.close()
 

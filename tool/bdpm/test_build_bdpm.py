@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 import build_bdpm  # noqa: E402
 
 FIXTURES = os.path.join(HERE, "fixtures")
+LOW_FLOORS = {"specialite": 1, "presentation": 1, "composition": 1, "generique": 1, "min_unites_share": 0.0}
 
 
 class BdpmTest(unittest.TestCase):
@@ -39,7 +40,7 @@ class BdpmTest(unittest.TestCase):
 
     def test_build_from_fixtures(self):
         with tempfile.TemporaryDirectory() as out:
-            build_bdpm.build(out, FIXTURES)
+            build_bdpm.build(out, FIXTURES, LOW_FLOORS)
             db_path = os.path.join(out, "bdpm.sqlite")
             con = sqlite3.connect(db_path)
             try:
@@ -52,6 +53,11 @@ class BdpmTest(unittest.TestCase):
                     "SELECT cis FROM specialite_fts WHERE specialite_fts MATCH 'abaca*'"
                 ).fetchall()
                 self.assertGreaterEqual(len(fts), 1)
+                # LAMIVUDINE is only in CIS_COMPO for KIVEXA (not in its denomination).
+                by_substance = con.execute(
+                    "SELECT cis FROM specialite_fts WHERE specialite_fts MATCH 'substances:lamivudine*'"
+                ).fetchall()
+                self.assertGreaterEqual(len(by_substance), 1)
                 self.assertEqual(
                     con.execute("SELECT value FROM meta WHERE key='schema_version'").fetchone()[0], "1"
                 )
@@ -64,6 +70,15 @@ class BdpmTest(unittest.TestCase):
             self.assertEqual(meta["sha256"], hashlib.sha256(raw).hexdigest())
             self.assertEqual(meta["size"], len(raw))
             self.assertEqual(meta["schema_version"], 1)
+
+    def test_default_floors_fail_on_small_build(self):
+        with tempfile.TemporaryDirectory() as out:
+            with self.assertRaises(build_bdpm.FormatError):
+                build_bdpm.build(out, FIXTURES)
+            self.assertFalse(os.path.exists(os.path.join(out, "bdpm.sqlite")))
+
+    def test_decode_cp1252_fallback(self):
+        self.assertEqual(build_bdpm.decode_bdpm("l’arc".encode("cp1252")), "l’arc")
 
     def test_too_many_ignored_lines_fails(self):
         rows = [b"60002283\t4949729\tx\ta\tb\tc\t3400949497294\toui\t100%\t1\t2\t3\t"] * 10
